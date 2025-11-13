@@ -1,0 +1,306 @@
+.<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mars Bites | Taste Beyond Earth</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@300;400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top right, #140011 0%, #000 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      z-index: 1000;
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      color: #ff4455;
+      font-weight: 700;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    nav a:hover, nav a.active { color: #ff4455; }
+
+    /* ---------- HERO ---------- */
+    header {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=2000&auto=format&fit=crop') no-repeat center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 2rem;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero-content h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      color: #fff;
+    }
+    .hero-content p {
+      margin-top: 1rem;
+      color: #ccc;
+    }
+    .hero-buttons {
+      margin-top: 2rem;
+    }
+    .hero-buttons a {
+      text-decoration: none;
+      color: #fff;
+      border: 2px solid #ff4455;
+      padding: 0.75rem 1.5rem;
+      margin: 0 0.5rem;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+    .hero-buttons a:hover {
+      background: #ff4455;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      color: #ff4455;
+    }
+
+    /* ---------- MENU ---------- */
+    #menu {
+      background: #0c0c0c;
+    }
+    .menu-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .menu-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 1.5rem;
+      border-radius: 15px;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .menu-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255,68,85,0.1);
+    }
+    .menu-item h3 { color: #fff; margin-bottom: 0.5rem; }
+    .menu-item p { color: #aaa; font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .menu-item span { color: #ff4455; font-weight: 600; }
+
+    /* ---------- ABOUT ---------- */
+    #about {
+      background: radial-gradient(circle at center, #1a0015 0%, #000 100%);
+    }
+    #about p {
+      margin: 1.5rem auto;
+      max-width: 700px;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    /* ---------- RESERVE ---------- */
+    #reserve {
+      background: #0c0c0c;
+    }
+    #reserve form {
+      max-width: 600px;
+      margin: 2rem auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    input, select, button {
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+    }
+    input, select {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    button {
+      background: #ff4455;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ff6677;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #999;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">Mars Bites</div>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reserve">Reserve</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home">
+    <div class="hero-content">
+      <h1>Taste Beyond Earth</h1>
+      <p>The first restaurant on the Red Planet — serving fusion dishes crafted for astronauts and extraterrestrial visitors.</p>
+      <div class="hero-buttons">
+        <a href="#reserve">Reserve a Pod</a>
+        <a href="#menu">View Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <h3>Martian Flame-Grilled Burger</h3>
+        <p>Sustainably cultured protein, charred with ionic flame for that cosmic sear.</p>
+        <span>$12</span>
+      </div>
+      <div class="menu-item">
+        <h3>Zero-Gravity Smoothie</h3>
+        <p>Micro-nutrient packed orbital blend — stays together even in zero G.</p>
+        <span>$7</span>
+      </div>
+      <div class="menu-item">
+        <h3>Red Dust Tacos</h3>
+        <p>Spiced hydroponic veggies with fermented lunar salsa.</p>
+        <span>$10</span>
+      </div>
+      <div class="menu-item">
+        <h3>Cosmic Carbonara</h3>
+        <p>Reimagined with algae noodles and orbital cheese.</p>
+        <span>$14</span>
+      </div>
+      <div class="menu-item">
+        <h3>Phobos Dessert Sphere</h3>
+        <p>Pressurized mousse that pops with a comet crunch.</p>
+        <span>$9</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Mars Bites</h2>
+    <p>
+      Mars Bites blends advanced food tech and hospitality to serve both human and non-human guests.
+      Our kitchen operates under low-gravity conditions to craft dishes that travel well and taste even better.
+      Enjoy panoramic Martian views and a futuristic dining experience unlike any other.
+    </p>
+  </section>
+
+  <!-- RESERVE -->
+  <section id="reserve">
+    <h2>Reserve a Pod</h2>
+    <form id="reservationForm">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="number" id="guests" placeholder="Number of Guests" min="1" required />
+      <select id="experience">
+        <option>Panoramic Pod</option>
+        <option>Orbital Booth</option>
+        <option>Private Dome</option>
+      </select>
+      <input type="text" id="notes" placeholder="Special Requests (optional)" />
+      <button type="submit">Submit Reservation</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 Mars Bites — Taste Beyond Earth
+  </footer>
+
+  <script>
+    // Smooth link highlight while scrolling
+    const navLinks = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('section, header');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 100;
+        const height = sec.offsetHeight;
+        if (top >= offset && top < offset + height) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) {
+          a.classList.add('active');
+        }
+      });
+    });
+
+    // Reservation form
+    document.getElementById('reservationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const guests = document.getElementById('guests').value;
+      const exp = document.getElementById('experience').value;
+      alert(Reservation confirmed for ${name} (${guests} guests) in a ${exp}.);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
